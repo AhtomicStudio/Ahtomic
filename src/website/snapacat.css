@@ -1,0 +1,131 @@
+/*
+ * SnapaCat showcase (/work/snapacat). Scoped under .sc.
+ * Type, spacing and neutrals come from the studio tokens. The --sc-* colors
+ * are the app's own palette, used only for the band that belongs to the app.
+ */
+.sc {
+  --sc-ginger: #ff8e53;
+  --sc-ginger-pale: #ffe8dc;
+  --sc-ink: #3a2418;
+}
+
+.sc :where(h1, h2) { margin: 0; font-weight: var(--weight-bold); letter-spacing: var(--tracking-display); line-height: 1.05; text-wrap: balance; }
+.sc h1 { font-size: clamp(44px, 8vw, 84px); }
+.sc h2 { font-size: clamp(30px, 4.6vw, 50px); }
+.sc :where(p) { margin: 0; line-height: 1.6; text-wrap: pretty; }
+.sc :where(img, video) { display: block; max-width: 100%; }
+.sc-dot { color: var(--accent); }
+
+/* ── The ship ─────────────────────────────────────────────── */
+.sc-hero { position: relative; height: min(100svh, 960px); min-height: 600px; overflow: hidden; }
+/* Masked rather than covered, so the scene melts into the page backdrop with no seam */
+.sc-hero__scene {
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 34%, rgba(0, 0, 0, 0.28) 62%, transparent 94%);
+  mask-image: linear-gradient(180deg, #000 34%, rgba(0, 0, 0, 0.28) 62%, transparent 94%);
+}
+.sc-hero__scene img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0;
+  opacity: 0; transition: opacity 1600ms var(--ease-in-out);
+}
+.sc-hero__scene img[data-on="true"] { opacity: 1; }
+.sc-hero__body { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: var(--space-12); }
+.sc-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8); }
+.sc-title { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.sc-hero__line { margin-top: var(--space-4); font-size: clamp(22px, 3vw, 32px); font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); line-height: 1.25; }
+.sc-hero__sub { margin-top: var(--space-2); max-width: 46ch; font-size: 16px; color: var(--text-secondary); }
+
+.sc-lights { display: flex; flex: none; padding: 4px; border-radius: var(--radius-full); background: var(--surface-raised); border: 1px solid var(--line-2); }
+.sc-lights button {
+  min-width: 64px; height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-full);
+  background: transparent; color: var(--text-secondary); font: var(--weight-medium) 14px var(--font-sans); cursor: pointer;
+  transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+}
+.sc-lights button:hover { color: var(--text-body); }
+.sc-lights button[aria-pressed="true"] { background: var(--surface-inverse); color: var(--text-inverse); }
+.sc-lights button:focus-visible { border-radius: var(--radius-full); }
+
+/* ── Clips ────────────────────────────────────────────────── */
+.sc-clip { position: relative; }
+.sc-clip video { width: 100%; height: auto; border-radius: var(--radius-xl); }
+.sc-clip__toggle {
+  position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); border-radius: 50%; background: var(--surface-overlay); color: var(--text-body); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.sc-clip__toggle:hover { background: var(--surface-page); }
+.sc-clip__toggle:focus-visible { border-radius: 50%; }
+
+/* ── Snap, meet, visit ────────────────────────────────────── */
+.sc-beats { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--space-24); align-items: center; padding: var(--space-24) 0 var(--space-32); }
+/* The recording fills a phone screen, so its control sits in the camera's empty top corner */
+.sc-beats__phone .sc-clip__toggle { left: auto; right: 10px; bottom: auto; top: 3.2%; }
+.sc-beats dl { margin: var(--space-10) 0 0; }
+.sc-beats dl > div { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--line-1); }
+.sc-beats dt { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: 1.35; }
+.sc-beats dd { margin: 0; max-width: 44ch; font-size: var(--text-md); line-height: 1.6; color: var(--text-secondary); }
+
+/* ── Places ───────────────────────────────────────────────── */
+.sc-places { padding-bottom: var(--space-32); }
+.sc-lede { margin-top: var(--space-4); max-width: 52ch; font-size: var(--text-md); color: var(--text-secondary); }
+.sc-places__grid {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-10) var(--space-6); margin-top: var(--space-12);
+  grid-template-areas: "moon moon" "bakery aquarium";
+}
+.sc-place { margin: 0; display: flex; flex-direction: column; }
+.sc-place--moon { grid-area: moon; }
+.sc-place--bakery { grid-area: bakery; }
+.sc-place--aquarium { grid-area: aquarium; }
+.sc-place > img { width: 100%; height: auto; border-radius: var(--radius-xl); }
+/* The aquarium takes its height from the bakery beside it */
+.sc-place--aquarium .sc-clip { flex: 1; min-height: 0; }
+.sc-place--aquarium video { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.sc-place figcaption { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); padding-top: var(--space-3); font-size: 15px; line-height: 1.5; }
+/* Side by side, both captions take two lines so the clips stay level */
+:is(.sc-place--bakery, .sc-place--aquarium) figcaption { flex-direction: column; }
+.sc-place figcaption strong { font-weight: var(--weight-semibold); }
+.sc-place figcaption span { color: var(--text-secondary); }
+
+/* ── The app's own band ───────────────────────────────────── */
+.sc-play { background: var(--sc-ginger); color: var(--sc-ink); overflow: hidden; }
+.sc-play ::selection { background: var(--sc-ink); color: var(--sc-ginger-pale); }
+.sc-play__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 300px) minmax(0, 300px); gap: var(--space-10); align-items: center; padding: var(--space-20) 0; }
+.sc-play__copy p { margin-top: var(--space-5); max-width: 36ch; font-size: var(--text-md); }
+.sc-play__game video, .sc-play__page { box-shadow: 0 18px 40px rgba(58, 36, 24, 0.32); }
+.sc-play__page { width: 100%; height: auto; border-radius: var(--radius-xl); transform: rotate(2.5deg); }
+
+/* ── Privacy, then the ask ────────────────────────────────── */
+.sc-private { padding: var(--space-32) 0; max-width: 860px; }
+.sc .sc-private h2 { font-size: clamp(40px, 8vw, 88px); }
+.sc-private p { margin-top: var(--space-6); max-width: 54ch; font-size: var(--text-md); color: var(--text-secondary); }
+.sc-cta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); flex-wrap: wrap; padding-top: var(--space-8); border-top: 1px solid var(--line-1); }
+.sc-cta p { font-size: var(--text-md); color: var(--text-secondary); }
+
+@media (max-width: 960px) {
+  .sc-beats { gap: var(--space-12); grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .sc-beats dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .sc-play__grid { grid-template-columns: 1fr 1fr; }
+  .sc-play__copy { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  .sc-hero { height: min(92svh, 760px); }
+  .sc-hero__scene { bottom: 22%; }
+  .sc-hero__scene img { object-position: 62% 0; }
+  .sc-hero__body { padding-bottom: var(--space-6); }
+  .sc-hero__row { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .sc-beats { grid-template-columns: 1fr; padding: var(--space-16) 0 var(--space-20); }
+  .sc-beats .sc-clip { order: 1; width: min(100%, 300px); margin: 0 auto; }
+  .sc-places { padding-bottom: var(--space-20); }
+  .sc-places__grid { grid-template-columns: 1fr; grid-template-areas: "moon" "bakery" "aquarium"; }
+  .sc-place--aquarium video { position: static; height: auto; }
+  .sc-play__grid { gap: var(--space-5); padding: var(--space-16) 0; }
+  .sc-private { padding: var(--space-20) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-hero__scene img { transition: none; }
+}
+html[data-motion="Off"] .sc-hero__scene img { transition: none; }

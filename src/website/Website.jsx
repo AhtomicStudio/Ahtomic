@@ -9,6 +9,7 @@ import { ServicesPage } from "./Services";
 import { AboutPage } from "./About";
 import { ContactPage } from "./Contact";
 import { ProjectDetailPage } from "./ProjectDetail";
+import { SnapacatPage } from "./Snapacat";
 import { PrivacyPage } from "./Privacy";
 import { TermsPage } from "./Terms";
 import { db } from "../firebase";
@@ -33,7 +34,7 @@ export const DEFAULT_CONTENT = {
     { title: "CannaPickForMe", meta: "Web app · Live", tags: ["Web"], live: true, visible: true, url: "https://cannapickforme.com", blurb: "A strain matcher for adults 21+. Four questions, one personalized pick from 200+ strains.", challenge: "Dispensary menus list hundreds of strains with no way to tell what actually fits you — most people just guess, or ask a rushed budtender.", approach: "Four short questions narrow 200+ strains down to one confident pick, with age-gating and sponsored-listing labels built in from the start.", outcome: "Live today. What used to be a confused scroll through a menu is now a one-minute conversation." },
     { title: "Chalktalk", meta: "Web app · Live", tags: ["Web"], live: true, visible: true, url: "https://chalktalk.ahtomic.com", blurb: "One shared chalkboard, split down the middle. Built for leaving little notes between two people over a private link.", challenge: "Shared-note apps are built for teams and groups — there wasn't a small, private version for just two people.", approach: "One page, one link, no accounts. A single chalkboard split down the middle that both people can write and doodle on.", outcome: "Live today, one private board shared between two people — the whole point from the start." },
     { title: "Donut Petit", meta: "Web · Design preview", tags: ["Web"], live: true, visible: true, url: "/preview/donut-petit", blurb: "A ground-up redesign for an Alameda donut shop, built from their own branding — down to a signature mark traced from their real logo.", challenge: "The shop's old site had no real menu markup for Google to crawl, and no way for a non-technical owner to update hours, prices, or photos without calling a developer.", approach: "The design system was locked first — palette, type, and a heart-shaped-donut mark restored from the shop's own logo — before a single page was built. What's live now is the mobile-first front end; the Firebase-backed admin CMS is next.", outcome: "Design preview live today. Full build — admin dashboard, live menu data, event registration — is scoped and in progress." },
-    { title: "Snapacat", meta: "Mobile app · In progress", tags: ["Mobile"], live: false, visible: true, blurb: "Log photos and notes of neighborhood cats; the app turns each cat into a sprite you can collect.", challenge: "People already photograph neighborhood cats on their phones, but there's no good way to track sightings over time or share them.", approach: "Every logged cat becomes a collectible sprite, turning a habit people already have into something worth keeping up.", outcome: "Core capture-and-collect loop is built. Store submission is next." },
+    { title: "SnapaCat", meta: "Mobile app · In progress", tags: ["Mobile"], live: false, visible: true, blurb: "Log photos and notes of neighborhood cats; the app turns each cat into a sprite you can collect.", challenge: "People already photograph neighborhood cats on their phones, but there's no good way to track sightings over time or share them.", approach: "Every logged cat becomes a collectible sprite, turning a habit people already have into something worth keeping up.", outcome: "Core capture-and-collect loop is built. Store submission is next." },
     { title: "BudSnap", meta: "Mobile app · In progress", tags: ["Mobile"], live: false, visible: true, blurb: "A living Pokédex for cannabis. A fun way of logging for a forgetful demographic.", challenge: "People trying different cannabis products rarely remember what worked and what didn't — most tracking tools feel clinical, not habit-forming.", approach: "A playful, Pokédex-style log: snap it, rate it, build a personal collection instead of a spreadsheet.", outcome: "Logging and collection views are built. Cross-device sync is next." },
   ],
   appearance: { accent: "#ff3b2f", glow: true, grid: true, grain: true, sheen: true, motion: "Full" },
@@ -1110,7 +1111,9 @@ export function WebsiteView({ initialPage, initialSiteData, initialSlug } = {}) 
             style={{ flex: 1, position: "relative", zIndex: 1, outline: "none" }}
           >
             {slug
-              ? (activeProject ? <ProjectDetailPage go={go} project={activeProject} /> : <NotFound go={go} />)
+              ? (!activeProject ? <NotFound go={go} />
+                : slug === "snapacat" ? <SnapacatPage go={go} project={activeProject} motionOff={a.motion === "Off"} />
+                : <ProjectDetailPage go={go} project={activeProject} />)
               : (page ? pages[page] : <NotFound go={go} />)}
           </m.main>
         </AnimatePresence>

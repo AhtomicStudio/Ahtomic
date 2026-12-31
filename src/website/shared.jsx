@@ -14,6 +14,7 @@ export const projectImage = (project) => {
   if (project.image) return project.image;
   if (project.title === "CannaPickForMe") return "/assets/portfolio/cannapickforme/home.webp";
   if (project.title === "Chalktalk") return "/assets/portfolio/chalkboard/landing.webp";
+  if (slugify(project.title) === "snapacat") return "/assets/portfolio/snapacat/ship-day.webp";
   return "";
 };
 
